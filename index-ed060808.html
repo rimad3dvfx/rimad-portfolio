@@ -1,0 +1,977 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>Rimad Ahmed — Motion Graphics, 3D Animation & VFX</title>
+<meta name="description" content="Portfolio of Rimad Ahmed — Level 2 Fiverr seller for logo animation, 3D product animation, VFX compositing and motion graphics. 484 reviews, 4.9 stars." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#05050d;
+    --bg2:#0a0a18;
+    --panel:#0d0d1f;
+    --panel2:#111126;
+    --line:rgba(0,240,255,.22);
+    --line-mag:rgba(255,42,133,.28);
+    --cyan:#00f0ff;
+    --mag:#ff2a85;
+    --yellow:#ffe600;
+    --lime:#b6ff00;
+    --text:#f2f2ff;
+    --muted:#a7a7c7;
+    --muted2:#7c7ca3;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation:none!important; transition:none!important} }
+  body{margin:0;background:var(--bg);color:var(--text);font-family:"Rajdhani",system-ui,sans-serif;font-size:18px;line-height:1.55;overflow-x:hidden}
+  /* scanlines + grid backdrop */
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.05;background:repeating-linear-gradient(0deg,transparent 0 2px,rgba(0,0,0,.9) 2px 4px)}
+  body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:
+    radial-gradient(600px 300px at 15% -5%, rgba(255,42,133,.16), transparent 60%),
+    radial-gradient(700px 340px at 90% 0%, rgba(0,240,255,.14), transparent 60%),
+    linear-gradient(rgba(0,240,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(0,240,255,.035) 1px, transparent 1px);
+    background-size:auto,auto,44px 44px,44px 44px}
+  a{color:inherit}
+  img{max-width:100%;display:block}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
+  .mono{font-family:"Share Tech Mono",monospace}
+  button,[role="button"],a.btn,summary{min-height:44px}
+  :focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
+
+  /* ---------- NAV ---------- */
+  header.nav{position:sticky;top:0;z-index:60;background:rgba(5,5,13,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;gap:18px;padding:10px 0}
+  .logo{font-family:"Orbitron",sans-serif;font-weight:900;letter-spacing:.06em;font-size:19px;text-decoration:none;line-height:1}
+  .logo b{color:var(--cyan);text-shadow:0 0 12px rgba(0,240,255,.8)}
+  .logo span{color:var(--mag);text-shadow:0 0 12px rgba(255,42,133,.8)}
+  .logo small{display:block;font-family:"Share Tech Mono",monospace;font-weight:400;font-size:10px;letter-spacing:.32em;color:var(--muted);margin-top:4px}
+  nav.links{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+  nav.links a{text-decoration:none;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:14px;padding:10px 12px;color:var(--muted)}
+  nav.links a:hover{color:var(--cyan)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;font-weight:700;letter-spacing:.09em;text-transform:uppercase;font-size:15px;padding:12px 20px;border:1px solid transparent;cursor:pointer;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
+  .btn-neon{background:var(--cyan);color:#001318;box-shadow:0 0 22px rgba(0,240,255,.45)}
+  .btn-neon:hover{background:#7df7ff}
+  .btn-mag{background:var(--mag);color:#fff;box-shadow:0 0 22px rgba(255,42,133,.45)}
+  .btn-mag:hover{background:#ff5da2}
+  .btn-ghost{background:transparent;color:var(--text);border-color:var(--line);box-shadow:inset 0 0 0 1px var(--line)}
+  .btn-ghost:hover{color:var(--cyan);border-color:var(--cyan)}
+  @media(max-width:720px){
+    nav.links a{padding:10px 6px;font-size:12.5px}
+    .nav-cta{display:none}
+    .logo{font-size:16px}
+    .logo small{display:none}
+    .nav-in{gap:10px;flex-wrap:wrap}
+    nav.links{margin-left:0}
+    .hero-in{padding-top:44px}
+    .hero-ctas .btn{width:100%}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;border-bottom:1px solid var(--line);overflow:hidden}
+  .hero-bg{position:absolute;inset:0}
+  .hero-bg img{width:100%;height:100%;object-fit:cover;opacity:.5}
+  .hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,13,.55),rgba(5,5,13,.82) 62%,var(--bg)),linear-gradient(90deg,rgba(5,5,13,.75),transparent 65%)}
+  .hero-in{position:relative;padding:74px 0 0}
+  .status{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);background:rgba(5,5,13,.7);padding:8px 14px;font-family:"Share Tech Mono",monospace;font-size:12.5px;letter-spacing:.14em;color:var(--cyan)}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--lime);box-shadow:0 0 10px var(--lime);animation:pulse 1.6s infinite}
+  @keyframes pulse{50%{opacity:.35}}
+  h1{font-family:"Orbitron",sans-serif;font-weight:900;line-height:1.02;margin:22px 0 0;font-size:clamp(29px,8.6vw,92px);letter-spacing:0;text-transform:uppercase;max-width:100%;overflow-wrap:break-word}
+  h1 .stroke{color:transparent;-webkit-text-stroke:2px var(--cyan);text-shadow:0 0 34px rgba(0,240,255,.35)}
+  h1 .neon-mag{color:var(--mag);text-shadow:0 0 10px rgba(255,42,133,.85),0 0 60px rgba(255,42,133,.4);background:repeating-linear-gradient(180deg,#ff008cd9 0 2px,#490023d9 2px 4px);background-size:100% 12px;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:scan 3s linear infinite}@keyframes scan{from{background-position:0 0}to{background-position:0 12px}}
+  h1 .neon-cy{color:var(--cyan);text-shadow:0 0 10px rgba(0,240,255,.85),0 0 60px rgba(0,240,255,.4);background:repeating-linear-gradient(180deg,#00f0ffd9 0 2px,#004c52d9 2px 4px);background-size:100% 12px;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:scan 3s linear infinite}@keyframes scan{from{background-position:0 0}to{background-position:0 12px}}
+  h1 .neon-teals{color:#00ffd5;text-shadow:0 0 10px rgba(20, 255, 196, 0.644),0 0 10px rgba(20, 255, 196, 0.507)}
+  .glitch{position:relative;display:inline-block}
+  .hero-sub{max-width:620px;font-size:clamp(18px,2.4vw,22px);color:#d7d7f2;font-weight:600;margin:22px 0 0}
+  .hero-sub strong{color:var(--yellow);font-size:35px;white-space:nowrap;}
+  .hero-sub{font-size:25px;white-space:nowrap;}
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+  .hero-meta{font-family:"Share Tech Mono",monospace;font-size:13px;color:var(--muted);margin-top:16px;letter-spacing:.06em}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:52px;border-top:1px solid var(--line);background:rgba(5,5,13,.72);backdrop-filter:blur(8px)}
+  .stat{padding:20px 18px;border-right:1px solid var(--line)}
+  .stat:last-child{border-right:0}
+  .stat .num{font-family:"Orbitron",sans-serif;font-weight:800;font-size:clamp(24px,3.6vw,38px);line-height:1}
+  .stat .num.cy{color:var(--cyan);text-shadow:0 0 14px rgba(0,240,255,.6)} .stat .num.mg{color:var(--mag);text-shadow:0 0 14px rgba(255,42,133,.6)} .stat .num.yl{color:var(--yellow);text-shadow:0 0 14px rgba(255,230,0,.5)}
+  .stat .lbl{font-family:"Share Tech Mono",monospace;font-size:11.5px;letter-spacing:.18em;color:var(--muted);text-transform:uppercase;margin-top:7px}
+  @media(max-width:720px){ .stats{grid-template-columns:1fr 1fr} .stat:nth-child(2){border-right:0} .stat{border-bottom:1px solid var(--line)} }
+
+  /* ---------- TICKER ---------- */
+  .ticker{border-bottom:1px solid var(--line-mag);background:#0a0614;overflow:hidden;padding:11px 0}
+  .ticker-track{display:flex;gap:0;width:max-content;animation:tick 26s linear infinite;font-family:"Orbitron",sans-serif;font-weight:700;font-size:14px;letter-spacing:.22em;white-space:nowrap}
+  /* FIX: hover only pauses — animation-play-state keeps the current position,
+     it does NOT restart the animation. Do not put any other animation on
+     .ticker, .ticker-track or its spans on hover. */
+  .ticker:hover .ticker-track, .ticker-track:hover{animation-play-state:paused}
+  .ticker-track span{padding:0 14px}
+  .ticker-track .c{color:var(--cyan)} .ticker-track .m{color:var(--mag)} .ticker-track .y{color:var(--yellow)}
+  @keyframes tick{to{transform:translateX(-50%)}}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:76px 0 8px}
+  .kicker{font-family:"Share Tech Mono",monospace;font-size:13px;letter-spacing:.3em;color:var(--mag);text-transform:uppercase}
+  .kicker::before{content:"// "}
+  h2{font-family:"Orbitron",sans-serif;font-weight:800;text-transform:uppercase;font-size:clamp(28px,4.6vw,44px);line-height:1.05;margin:10px 0 12px}
+  h2 em{font-style:normal;color:var(--cyan);text-shadow:0 0 16px rgba(0,240,255,.55)}
+  .lead{color:var(--muted);max-width:640px;font-size:19px;font-weight:600;margin:0}
+  .head-row{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+  /* reel */
+  .reel{margin-top:30px;position:relative;border:1px solid var(--line);background:#000;clip-path:polygon(22px 0,100% 0,100% calc(100% - 22px),calc(100% - 22px) 100%,0 100%,0 22px)}
+  .reel-stage{position:relative;aspect-ratio:16/8.2;overflow:hidden;background:#000}
+  @media(max-width:720px){ .reel-stage{aspect-ratio:4/3.4} }
+  .reel-stage img.slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s ease}
+  .reel-stage img.slide.on{opacity:1}
+  .reel.playing .reel-stage img.slide.on{animation:kb 5s ease forwards}
+  @keyframes kb{from{transform:scale(1)}to{transform:scale(1.09) translateX(-1.5%)}}
+  .reel-shade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.82));pointer-events:none}
+  .reel-ui{position:absolute;left:0;right:0;bottom:0;padding:18px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .playbtn{width:58px;height:58px;flex:0 0 auto;border-radius:50%;border:2px solid var(--cyan);background:rgba(0,240,255,.12);color:var(--cyan);font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 0 24px rgba(0,240,255,.5)}
+  .playbtn:hover{background:var(--cyan);color:#001318}
+  .reel-title{font-family:"Orbitron",sans-serif;font-weight:700;font-size:clamp(16px,2.6vw,22px);letter-spacing:.04em}
+  .reel-sub{font-family:"Share Tech Mono",monospace;font-size:12px;color:var(--muted);letter-spacing:.1em}
+  .reel-bar{height:5px;background:rgba(255,255,255,.14);margin:0 20px 16px;position:relative}
+  .reel-bar i{position:absolute;left:0;top:0;bottom:0;width:0%;background:linear-gradient(90deg,var(--cyan),var(--mag));box-shadow:0 0 10px rgba(0,240,255,.7)}
+  .reel-tags{position:absolute;top:14px;left:16px;display:flex;gap:8px;flex-wrap:wrap}
+  .tag{font-family:"Share Tech Mono",monospace;font-size:11px;letter-spacing:.14em;padding:6px 10px;background:rgba(0,0,0,.65);border:1px solid var(--line);color:var(--cyan)}
+  .tag.mg{border-color:var(--line-mag);color:#ff7ab3}
+
+  /* work grid */
+  .work{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}
+  @media(max-width:760px){ .work{grid-template-columns:1fr} }
+  .card{position:relative;border:1px solid rgba(255,255,255,.1);background:var(--panel);overflow:hidden;text-decoration:none;display:block;transition:border-color .2s, transform .2s}
+  .card:hover{border-color:var(--cyan);transform:translateY(-3px)}
+  .card .thumb{aspect-ratio:16/9;overflow:hidden}
+  .card .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+  .card:hover .thumb img{transform:scale(1.05)}
+  .card .body{padding:18px 20px 20px}
+  .card h3{font-family:"Orbitron",sans-serif;font-size:18px;margin:0 0 6px;letter-spacing:.03em}
+  .card p{margin:0;color:var(--muted);font-weight:600;font-size:16.5px}
+  .card .row{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:10px}
+  .price{font-family:"Orbitron",sans-serif;font-weight:800;color:var(--yellow)}
+  .price small{font-family:"Share Tech Mono",monospace;font-weight:400;color:var(--muted);font-size:11px;letter-spacing:.12em;display:block}
+  .go{font-family:"Share Tech Mono",monospace;font-size:12.5px;color:var(--cyan);letter-spacing:.1em}
+
+  /* services */
+  .filters{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+  .chip{border:1px solid var(--line);background:transparent;color:var(--muted);font-family:"Rajdhani",sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:14px;padding:10px 18px;cursor:pointer;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+  .chip[aria-pressed="true"]{background:var(--mag);color:#fff;border-color:var(--mag);box-shadow:0 0 18px rgba(255,42,133,.45)}
+  .svc-list{margin-top:22px;border:1px solid rgba(255,255,255,.1)}
+  .svc{display:grid;grid-template-columns:52px 1fr auto auto;gap:16px;align-items:center;padding:18px 20px;background:var(--panel);border-bottom:1px solid rgba(255,255,255,.08);text-decoration:none;transition:background .15s}
+  .svc:last-child{border-bottom:0}
+  .svc:hover{background:var(--panel2)}
+  .svc .idx{font-family:"Share Tech Mono",monospace;color:var(--mag);font-size:14px}
+  .svc h3{margin:0;font-size:20px;font-weight:700;letter-spacing:.02em}
+  .svc p{margin:2px 0 0;color:var(--muted);font-size:15.5px;font-weight:600}
+  .svc .stars{font-family:"Share Tech Mono",monospace;font-size:12.5px;color:var(--yellow);white-space:nowrap;text-align:right}
+  .svc .stars span{display:block;color:var(--muted);font-size:11px;letter-spacing:.08em;margin-top:3px}
+  .svc .from{font-family:"Orbitron",sans-serif;font-weight:800;font-size:19px;color:var(--cyan);white-space:nowrap}
+  .svc .from small{display:block;font-family:"Share Tech Mono",monospace;font-weight:400;font-size:10.5px;color:var(--muted);letter-spacing:.16em}
+  .svc.hidden{display:none}
+  @media(max-width:680px){ .svc{grid-template-columns:1fr auto} .svc .idx{display:none} .svc .stars{display:none} }
+
+  /* reviews / proof */
+  .proof{display:grid;grid-template-columns:.9fr 1.1fr;gap:18px;margin-top:30px}
+  @media(max-width:820px){ .proof{grid-template-columns:1fr} }
+  .scorebox{border:1px solid var(--line-mag);background:linear-gradient(160deg,#160a1e,var(--panel));padding:28px}
+  .scorebox .big{font-family:"Orbitron",sans-serif;font-weight:900;font-size:72px;line-height:1;color:#fff;text-shadow:0 0 24px rgba(255,42,133,.5)}
+  .scorebox .big span{color:var(--mag)}
+  .stars-row{color:var(--yellow);font-size:24px;letter-spacing:4px;text-shadow:0 0 12px rgba(255,230,0,.6)}
+  .scorebox p{color:var(--muted);font-weight:600;margin:12px 0 0}
+  .badge-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+  .badge{font-family:"Share Tech Mono",monospace;font-size:11.5px;letter-spacing:.1em;border:1px solid var(--line);color:var(--cyan);padding:7px 11px}
+  .bars{border:1px solid rgba(255,255,255,.1);background:var(--panel);padding:26px 28px}
+  .bars h3{font-family:"Orbitron",sans-serif;font-size:16px;margin:0 0 18px;letter-spacing:.05em}
+  .bar-row{margin-bottom:15px}
+  .bar-row .top{display:flex;justify-content:space-between;font-weight:700;font-size:15.5px}
+  .bar-row .top span{font-family:"Share Tech Mono",monospace;font-size:12px;color:var(--muted)}
+  .bar{height:8px;background:rgba(255,255,255,.09);margin-top:6px}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--mag));box-shadow:0 0 10px rgba(255,42,133,.45)}
+
+  /* process */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}
+  @media(max-width:900px){ .steps{grid-template-columns:1fr 1fr} }
+  @media(max-width:520px){ .steps{grid-template-columns:1fr} }
+  .step{background:var(--panel);border:1px solid rgba(255,255,255,.1);padding:22px}
+  .step .n{font-family:"Orbitron",sans-serif;font-weight:900;font-size:30px;color:transparent;-webkit-text-stroke:1.5px var(--mag)}
+  .step h3{margin:10px 0 6px;font-size:19px}
+  .step p{margin:0;color:var(--muted);font-weight:600;font-size:15.5px}
+
+  /* about + faq */
+  .split{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;margin-top:8px}
+  @media(max-width:860px){ .split{grid-template-columns:1fr} }
+  .about p{color:#cfcfe8;font-weight:600;font-size:18px}
+  .about p strong{color:#fff}
+  .facts{margin-top:20px;border:1px solid rgba(255,255,255,.1)}
+  .fact{display:flex;justify-content:space-between;gap:14px;padding:13px 16px;background:var(--panel);border-bottom:1px solid rgba(255,255,255,.08);font-weight:700}
+  .fact:last-child{border-bottom:0}
+  .fact span{font-family:"Share Tech Mono",monospace;font-size:12px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;padding-top:3px}
+  details{border:1px solid rgba(255,255,255,.1);background:var(--panel);margin-bottom:10px}
+  summary{cursor:pointer;font-weight:700;font-size:17.5px;padding:6px 18px;display:flex;align-items:center;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";margin-left:auto;color:var(--cyan);font-family:"Share Tech Mono",monospace;font-size:22px}
+  details[open ] summary::after{content:"–"}
+  details .a{padding:0 18px 18px;color:var(--muted);font-weight:600}
+
+  /* CTA */
+  .cta{margin:84px 0 0;position:relative;overflow:hidden;border:1px solid var(--line);background:#070714}
+  .cta img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.32}
+  .cta-in{position:relative;padding:56px 28px;text-align:center;background:linear-gradient(180deg,rgba(5,5,13,.35),rgba(5,5,13,.78))}
+  .cta h2{margin:0 0 10px}
+  .cta p{color:#d7d7f2;font-weight:600;max-width:560px;margin:0 auto 26px;font-size:19px}
+  footer{margin-top:70px;border-top:1px solid var(--line);padding:26px 0 40px}
+  .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:"Share Tech Mono",monospace;font-size:12.5px;color:var(--muted);letter-spacing:.06em}
+  footer a{color:var(--cyan);text-decoration:none}
+  .reveal{opacity:1}
+
+  /* ---------- CONTACT ---------- */
+  .contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+  @media(max-width:820px){ .contact-grid{grid-template-columns:1fr} }
+  .contact-card{display:block;text-decoration:none;border:1px solid rgba(255,255,255,.1);background:var(--panel);padding:26px 24px;transition:border-color .2s, transform .2s}
+  .contact-card:hover{border-color:var(--cyan);transform:translateY(-3px)}
+  .contact-icon{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+  .contact-icon svg{width:28px;height:28px}
+  .contact-icon.wa{background:rgba(37,211,102,.14);color:#25d366;box-shadow:0 0 22px rgba(37,211,102,.35)}
+  .contact-icon.mail{background:rgba(0,240,255,.12);color:var(--cyan);box-shadow:0 0 22px rgba(0,240,255,.35)}
+  .contact-icon.fb{background:rgba(24,119,242,.16);color:#5b9dff;box-shadow:0 0 22px rgba(24,119,242,.4)}
+  .contact-card h3{font-family:"Orbitron",sans-serif;font-size:18px;margin:0 0 6px;letter-spacing:.03em}
+  .contact-card p{margin:0;color:var(--muted);font-weight:600;font-size:16px}
+  .contact-value{display:block;font-family:"Share Tech Mono",monospace;font-size:15px;color:#fff;word-break:break-all;margin-top:12px}
+  .contact-go{display:block;font-family:"Share Tech Mono",monospace;font-size:12.5px;color:var(--cyan);letter-spacing:.1em;margin-top:14px}
+
+  /* ---------- CYBERPUNK GLITCH + FUTURISTIC HOVER FX (added 2026-12-08, subtle) ---------- */
+  /* 1) Whole-background glitch: scanlines drift, grid breathes, and a very
+     faint RGB-split slice flashes across the page every few seconds. */
+  body::before{animation:scanDrift 9s linear infinite}
+  body::after{animation:gridPulse 9s ease-in-out infinite}
+  @keyframes scanDrift{from{background-position:0 0}to{background-position:0 240px}}
+  @keyframes gridPulse{0%,100%{opacity:1}50%{opacity:.75}}
+  .bg-fx{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;opacity:.55}
+  .bg-fx i{position:absolute;left:-5%;width:110%;height:2px;background:linear-gradient(90deg,transparent,rgba(0,240,255,.55),rgba(255,42,133,.55),transparent);opacity:0;mix-blend-mode:screen}
+  .bg-fx i:nth-child(1){top:22%;animation:glitchSlice 7s steps(1) infinite}
+  .bg-fx i:nth-child(2){top:64%;animation:glitchSlice 7s steps(1) infinite;animation-delay:3.4s}
+  @keyframes glitchSlice{
+    0%,91%,96%,100%{opacity:0;transform:translateX(0)}
+    92%{opacity:.9;transform:translateX(-14px)}
+    93%{opacity:.35;transform:translateX(10px) skewX(-12deg)}
+    94%{opacity:.7;transform:translateX(-6px)}
+    95%{opacity:.15;transform:translateX(4px)}
+  }
+  
+  /* Flicker the whole page background very faintly, like a CRT */
+  main{animation:bgFlicker 11s steps(1) infinite}
+  @keyframes bgFlicker{0%,93%,96%,100%{filter:none}94%{filter:brightness(1.04) saturate(1.08)}95%{filter:brightness(.98)}}
+
+  /* 2) Cursor glow that follows the mouse and flares over anything clickable */
+  .cursor-glow{position:fixed;left:0;top:0;width:220px;height:220px;margin:-110px 0 0 -110px;border-radius:50%;pointer-events:none;z-index:55;background:radial-gradient(circle,rgba(0,240,255,.14),rgba(255,42,133,.07) 45%,transparent 68%);mix-blend-mode:screen;opacity:0;transition:opacity .35s ease, width .25s ease, height .25s ease, margin .25s ease}
+  .cursor-glow.on{opacity:1}
+  .cursor-glow.hot{width:300px;height:300px;margin:-150px 0 0 -150px;background:radial-gradient(circle,rgba(0,240,255,.22),rgba(255,42,133,.12) 45%,transparent 68%)}
+  @media (hover:none){ .cursor-glow{display:none} }
+
+  /* 3) Buttons: shine sweep + lift + glitch jitter on hover, press-down flash on click */
+  .btn{position:relative;overflow:hidden;transition:transform .25s ease, box-shadow .25s ease, background .25s ease, color .25s ease, letter-spacing .25s ease}
+  .btn::before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.55) 50%,transparent 58%);transform:translateX(-160%) skewX(-12deg);transition:transform .65s ease;pointer-events:none}
+  .btn:hover{transform:translateY(-2px) scale(1.02)}
+  .btn:hover::before{transform:translateX(160%) skewX(-12deg)}
+  .btn:active{transform:translateY(0) scale(.97);animation:btnGlitch .28s steps(2) 1}
+  @keyframes btnGlitch{0%{transform:translate(0) scale(.97)}25%{transform:translate(-2px,1px) scale(.97)}50%{transform:translate(2px,-1px) scale(.97)}75%{transform:translate(-1px,0) scale(.97)}100%{transform:translate(0) scale(.97)}}
+  .btn-neon:hover{box-shadow:0 0 34px rgba(0,240,255,.75),0 0 70px rgba(0,240,255,.25);text-shadow:0 0 12px rgba(0,19,24,.6)}
+  .btn-mag:hover{box-shadow:0 0 34px rgba(255,42,133,.75),0 0 70px rgba(255,42,133,.25)}
+  .btn-ghost:hover{background:rgba(0,240,255,.08);box-shadow:0 0 22px rgba(0,240,255,.3),inset 0 0 0 1px var(--cyan)}
+  .playbtn{transition:transform .25s ease, box-shadow .25s ease, background .25s ease}
+  .playbtn:hover{transform:scale(1.12);box-shadow:0 0 34px rgba(0,240,255,.8)}
+  .playbtn:active{transform:scale(.94)}
+
+  /* 4) Nav + text links: neon underline that draws in, with an RGB-split glitch on hover */
+  nav.links a{position:relative;transition:color .2s ease, text-shadow .2s ease}
+  nav.links a::after{content:"";position:absolute;left:12px;right:12px;bottom:5px;height:2px;background:linear-gradient(90deg,var(--cyan),var(--mag));transform:scaleX(0);transform-origin:left;transition:transform .3s ease;box-shadow:0 0 10px rgba(0,240,255,.7)}
+  nav.links a:hover{color:#fff;text-shadow:1px 0 rgba(255,42,133,.8),-1px 0 rgba(0,240,255,.8)}
+  nav.links a:hover::after{transform:scaleX(1)}
+  .logo{transition:transform .25s ease}
+  .logo:hover{transform:translateY(-1px);text-shadow:2px 0 rgba(255,42,133,.55),-2px 0 rgba(0,240,255,.55)}
+  footer a:hover, .foot a:hover{text-shadow:0 0 12px rgba(0,240,255,.8)}
+  a:active{animation:textGlitch .25s steps(2) 1}
+
+  /* 5) Headings: a quick, subtle RGB-split glitch when you hover them */
+  /* FIX: this used to be "h1:hover, h2:hover, span:hover, strong:hover, em:hover, div:hover".
+     That broke the ticker — hovering a span/div replaced its "tick" animation
+     with "textGlitch", so the ticker jumped back to the start. Glitch hover
+     is now only on headings, where it is safe. */
+  h1:hover, h2:hover, h3:hover, span:hover, strong:hover, em:hover, p:hover, div[class="big"]:hover, div[class="stars-row"]:hover, div[class="num"]:hover, div[class="num cy"]:hover, div[class="num mg"]:hover, div[class="num yl"]:hover, div[class="lbl"]:hover, div[class="kicker"]:hover, div[class="reel-title"]:hover, div[class="reel-sub"]:hover, div[class="price"]:hover, div[class="small"]:hover, div[class="stars"]:hover, div[class="from"]:hover, div[class="top"]:hover, div[class="n"]:hover, div[class="fact"]:hover, summary:hover{animation:textGlitch .32s steps(2) 1}
+  @keyframes textGlitch{0%{text-shadow:0 0 16px rgba(0,240,255,.55)}25%{text-shadow:2px 0 rgba(255,42,133,.8),-2px 0 rgba(0,240,255,.8)}50%{text-shadow:-2px 0 rgba(255,42,133,.8),2px 0 rgba(0,240,255,.8)}100%{text-shadow:0 0 16px rgba(0,240,255,.55)}}
+
+  /* 6) Cards, services, chips, contact cards: lift + neon edge + image zoom on hover */
+  .card, .svc, .step, .contact-card{transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease, background .25s ease}
+  .card:hover{box-shadow:0 0 0 1px rgba(0,240,255,.35),0 14px 34px rgba(0,240,255,.14)}
+  .card:hover .thumb img{transform:scale(1.09)}
+  .card:active, .svc:active, .contact-card:active{transform:scale(.985)}
+  .svc:hover{transform:translateX(6px);border-left:3px solid var(--cyan);box-shadow:0 0 24px rgba(0,240,255,.14)}
+  .svc:hover h3{color:var(--cyan);text-shadow:0 0 12px rgba(0,240,255,.55)}
+  .chip{transition:transform .2s ease, box-shadow .2s ease, background .2s ease, color .2s ease}
+  .chip:hover{transform:translateY(-2px);color:#fff;border-color:var(--cyan);box-shadow:0 0 16px rgba(0,240,255,.35)}
+  .chip:active{transform:scale(.95);animation:btnGlitch .25s steps(2) 1}
+  .step:hover{transform:translateY(-3px);border-color:var(--line-mag);box-shadow:0 10px 26px rgba(255,42,133,.14)}
+  .contact-card:hover{box-shadow:0 0 0 1px rgba(0,240,255,.3),0 14px 30px rgba(0,240,255,.12)}
+  .contact-card:hover .contact-icon{transform:scale(1.12) rotate(-4deg)}
+  .contact-icon{transition:transform .25s ease}
+  details summary{transition:color .2s ease}
+  details summary:hover{color:var(--cyan)}
+  .stat{transition:background .25s ease}
+  .stat:hover{background:rgba(0,240,255,.06)}
+
+  /* 7) Click spark: a tiny expanding neon ring where you click a button / card */
+  .click-spark{position:fixed;z-index:70;width:14px;height:14px;margin:-7px 0 0 -7px;border:2px solid var(--cyan);border-radius:50%;pointer-events:none;box-shadow:0 0 14px rgba(0,240,255,.8),inset 0 0 8px rgba(255,42,133,.7);animation:sparkOut .55s ease-out forwards}
+  @keyframes sparkOut{from{transform:scale(.4);opacity:1}to{transform:scale(3.2);opacity:0}}
+
+  @media (prefers-reduced-motion: reduce){
+    body::before, body::after, main, .bg-fx i{animation:none!important}
+    .bg-fx, .cursor-glow, .click-spark{display:none!important}
+    .btn::before{display:none}
+  }
+
+  /* ---------- SCI-FI CURSOR + HEADER ZOOM (added 2026-12-08) ---------- */
+  /* 1) Sci-fi cursor — replaces the normal Windows cursor on desktop.
+     Same cyan / magenta theme as the site. The arrow is a layered neon
+     triangle, like your video: it pulses / zooms in a loop, flares
+     magenta over anything clickable, and shrinks when you click.
+     On touch screens the normal cursor stays — nothing is hidden there. */
+  @media (hover:hover) and (pointer:fine){
+    html, body, a, button, summary, .chip, .card, .svc, .contact-card, input, textarea, select, label{cursor:none !important}
+  }
+  .sci-cursor{position:fixed;left:0;top:0;width:36px;height:36px;pointer-events:none;z-index:9999;opacity:0;will-change:transform}
+  .sci-cursor.on{opacity:1}
+  .sci-cursor svg{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 0 5px rgba(0,240,255,.9)) drop-shadow(0 0 14px rgba(0,153,255,.55));animation:cursorPulse 1.6s ease-in-out infinite;transform-origin:18px 2px}
+  @keyframes cursorPulse{0%,100%{transform:rotate(-45deg) scale(1)}50%{transform:rotate(-45deg) scale(1.14)}}
+  .sci-cursor::after{content:"";position:absolute;left:18px;top:18px;width:46px;height:46px;margin:-23px 0 0 -23px;border:1px solid rgba(0,240,255,.35);border-radius:50%;opacity:0;transform:scale(.6);transition:opacity .25s ease, transform .25s ease}
+  .sci-cursor.hot svg{animation-duration:.7s;filter:drop-shadow(0 0 6px rgba(255,42,133,.95)) drop-shadow(0 0 16px rgba(0,240,255,.7))}
+  .sci-cursor.hot::after{opacity:1;transform:scale(1)}
+  .sci-cursor.down svg{animation:none;transform:rotate(-45deg) scale(.82)}
+  @media (hover:none), (pointer:coarse){ .sci-cursor{display:none} }
+  @media (prefers-reduced-motion: reduce){ .sci-cursor svg{animation:none} }
+
+  /* 2) Little zoom on the top header text (REEL / WORK / SERVICES / REVIEWS / ABOUT / CONTACT ME) */
+  nav.links a{display:inline-block;transform-origin:center;transition:transform .25s ease, color .2s ease, text-shadow .2s ease, letter-spacing .25s ease}
+  nav.links a:hover{transform:scale(1.18) translateY(-1px);letter-spacing:.12em}
+  nav.links a:active{transform:scale(1.06)}
+  .logo{transition:transform .25s ease, text-shadow .25s ease}
+  .logo:hover{transform:scale(1.06) translateY(-1px)}
+
+  /* ---------- MATRIX CODE RAIN — whole background, infinite, top to bottom ---------- */
+  /* Canvas sits fixed behind all content (z-index 0, pointer-events none).
+     Colours match the site — mostly cyan, with a few lime and magenta
+     drops — not the plain green from the example image. Kept subtle
+     (opacity .26) so text stays readable. */
+  #matrixRain{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.26}
+  @media (prefers-reduced-motion: reduce){ #matrixRain{display:none} }
+
+
+  /* ---------- CIRCUIT CLICK EFFECT — small, like the reference video ---------- */
+  /* Small radius only: 160px wide (was 280px). Round, feathered edge,
+     blended with the background. Diagonal blue + pink circuit traces
+     radiating from a dark centre, with small circle / square nodes —
+     the same look as the video, just much smaller and subtler. */
+  .circuit-ripple{position:fixed;left:0;top:0;width:160px;height:160px;margin:-80px 0 0 -80px;border-radius:50%;pointer-events:none;z-index:45;mix-blend-mode:screen;-webkit-mask-image:radial-gradient(circle,#000 58%,rgba(0,0,0,.55) 68%,transparent 78%);mask-image:radial-gradient(circle,#000 58%,rgba(0,0,0,.55) 68%,transparent 78%);animation:circuitRipple .85s ease-out forwards;opacity:0}
+  .circuit-ripple svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 4px rgba(0,240,255,.7)) drop-shadow(0 0 10px rgba(90,140,255,.45))}
+  .circuit-ripple video{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+  .circuit-ripple.is-video{animation:none;opacity:1}
+  .circuit-ripple .ring{position:absolute;inset:24%;border:1px solid rgba(0,240,255,.5);border-radius:50%;box-shadow:0 0 10px rgba(0,240,255,.4),inset 0 0 10px rgba(255,42,133,.18)}
+  @keyframes circuitRipple{0%{opacity:0;transform:scale(.65) rotate(-2deg)}20%{opacity:.95}100%{opacity:0;transform:scale(1.08) rotate(2deg)}}
+  @media (prefers-reduced-motion: reduce){ .circuit-ripple{display:none} }
+
+
+  /* ---------- SHOWREEL MP4 (easy swap) ---------- */
+  /* Hidden until showreel.mp4 actually loads. Then .has-video shows it
+     and hides the 4 picture slides. No code change needed to swap it. */
+  .reel-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none;background:#000}
+  .reel.has-video .reel-video{display:block}
+  .reel.has-video img.slide{display:none}
+
+</style>
+</head>
+<body>
+<canvas id="matrixRain" aria-hidden="true"></canvas>
+<div class="bg-fx" aria-hidden="true"><i></i><i></i></div>
+<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+<div class="sci-cursor" id="sciCursor" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M16 2 L29 27 L16 21 L3 27 Z" fill="rgba(0,240,255,.08)" stroke="#00f0ff" stroke-width="1.6" stroke-linejoin="round"/><path d="M16 7 L25 24 L16 19.5 L7 24 Z" fill="none" stroke="#7df7ff" stroke-width="1.3" stroke-linejoin="round"/><path d="M16 11 L21.5 22 L16 19 L10.5 22 Z" fill="#00f0ff"/></svg></div>
+<!-- ============================================================
+  HOW TO EDIT THIS SITE — READ THIS FIRST (2 minutes)
+  1. TEXT / PRICES: press Ctrl+F in this file and search for the
+     exact text, e.g. Logo Animation or $25. Change ONLY the text
+     between > and <. Do not delete the code around it.
+  2. IMAGES: there are 9 pictures in this same folder —
+     Cyber-Rimad_LOW.webp (hero), logo-reveal.webp,
+     product-headphones.webp, vfx-city.webp, character-bust.webp
+     (showreel), logo-intro-outro.webp, 3d-product-animation.webp,
+     vfx-compositing.webp, create-3d-figurines.webp (work cards).
+     To swap a picture, upload your new picture with the SAME file
+     name and it replaces it everywhere. No code editing needed.
+     Keep new pictures under 1-2 MB (compress at TinyPNG first).
+     If any of the 9 is missing, that picture shows as broken.
+  3. SHOWREEL VIDEO (EASY): just put ONE file named showreel.mp4
+     in this same folder, next to index.html. No code editing.
+     The play button will then play that video instead of the
+     4-picture slideshow. To change the video, replace showreel.mp4
+     with a new file of the SAME name. No showreel.mp4 = slideshow.
+     Keep it H.264 MP4, ideally under 50 MB. Upload it to GitHub too.
+  4. UPLOAD TO GITHUB: upload index.html AND all 9 .webp files
+     together, all at the top level of your repo (not in a folder).
+     Then commit, wait 2-10 minutes, hard-refresh with Ctrl+Shift+R.
+     5. CLICK RIPPLE VIDEO (optional): to use your own MP4 ripple,
+     put a file named ripple.mp4 in this same folder (about 1 sec,
+     black background, no sound) and upload it too. The site will
+     play it on every click; without it, the small SVG ripple below
+     is used instead. No code editing needed.
+  ============================================================ -->
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="#top">RIMAD<b>.</b>AHMED<small>MOTION // 3D // VFX</small></a>
+    <nav class="links" aria-label="Sections">
+      <a href="#reel">Reel</a>
+      <a href="#work">Work</a>
+      <a href="#services">Services</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact Me</a>
+    </nav>
+    <a class="btn btn-mag nav-cta" href="https://www.fiverr.com/mdrimad" target="_blank" rel="noopener">Hire on Fiverr ↗</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-bg"><img src="Cyber-Rimad_LOW.webp" alt="Cyberpunk Netrunner Rimad — motion graphics" /></div>
+    <div class="wrap hero-in">
+      <span class="status"><span class="dot"></span> AVAILABLE FOR NEW PROJECTS — REPLIES IN ~1 HOUR</span>
+      <h1>kinetic <span class="neon-cy">visuals</span><br />Precise <span class="neon-mag">trajectory</span><br /><span class="stroke">impossible</span> to <span class="neon-mag">ignore.</span></h1>
+      <p class="hero-sub">I'm <strong>Rimad Ahmed</strong> — Motion designer, 3D animator, Video editor &amp; VFX artis t. <br>Cinematic logo reveals, 3D product animation and clean compositing that make people stop scrolling.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-neon" href="https://www.fiverr.com/mdrimad" target="_blank" rel="noopener">▶ Start a project — from $25</a>
+        <a class="btn btn-ghost" href="#reel">Watch the reel ↓</a>
+      </div>
+      <p class="hero-meta">@mdrimad on Fiverr · Level 2 Seller · Bangladesh · Working worldwide since 2018</p>
+      <div class="stats" role="list" aria-label="Track record">
+        <div class="stat" role="listitem"><div class="num yl">4.9 ★</div><div class="lbl">Average rating</div></div>
+        <div class="stat" role="listitem"><div class="num cy">484</div><div class="lbl">Client reviews</div></div>
+        <div class="stat" role="listitem"><div class="num mg">9</div><div class="lbl">Active services</div></div>
+        <div class="stat" role="listitem"><div class="num">2018</div><div class="lbl">On Fiverr since</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TICKER -->
+  <div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker">
+    <span class="c">LOGO ANIMATION</span><span>✦</span><span class="m">3D PRODUCT ANIMATION</span><span>✦</span><span class="y">VFX COMPOSITING</span><span>✦</span><span class="c">ROTOSCOPING</span><span>✦</span><span class="m">CHROMA KEYING</span><span>✦</span><span class="y">ANIMATED GIFS</span><span>✦</span><span class="c">INTRO &amp; OUTRO</span><span>✦</span><span class="m">CHARACTER MODELING</span><span>✦</span>
+  </div></div>
+
+  <!-- REEL -->
+  <section id="reel">
+    <div class="wrap">
+      <div class="head-row reveal">
+        <div>
+          <div class="kicker">Showreel</div>
+          <h2>Press play. <em>Feel it.</em></h2>
+          <p class="lead">A fast cut of the styles I deliver — dynamic 3D reveals, exploded product shots, full VFX worlds and character work.</p>
+        </div>
+        <a class="btn btn-ghost" href="https://www.fiverr.com/mdrimad" target="_blank" rel="noopener">Full portfolio on Fiverr ↗</a>
+      </div>
+
+      <div class="reel reveal" id="reelBox">
+        <div class="reel-stage">
+<!-- EDIT: SHOWREEL VIDEO — EASY, NO CODE EDIT NEEDED:
+       Just put ONE file named showreel.mp4 in this same folder, next to
+       index.html (and upload it to GitHub too). The play button will play
+       that video instead of the picture slideshow below. To change the
+       video, replace showreel.mp4 with a new file of the SAME name.
+       No showreel.mp4 file = the 4-picture slideshow plays as before.
+       Tip: H.264 MP4, landscape 1920x1080, ideally under 50 MB. -->
+          <video id="reelVideo" class="reel-video" src="showreel.mp4" poster="logo-reveal.webp" preload="metadata" playsinline loop></video>
+          <img class="slide on" src="logo-reveal.webp" alt="Chrome 3D logo animation frame" />
+          <img class="slide" src="product-headphones.webp" alt="Exploded 3D view of headphones — product animation frame" loading="lazy" />
+          <img class="slide" src="vfx-city.webp" alt="Cyberpunk city VFX composite with flying vehicles" loading="lazy" />
+          <img class="slide" src="character-bust.webp" alt="3D character bust shown as clay render and wireframe" loading="lazy" />
+          <div class="reel-shade"></div>
+          <div class="reel-tags"><span class="tag">SHOWREEL — STYLE CUT</span><span class="tag mg" id="reelLabel">01 / LOGO REVEAL</span></div>
+          <div class="reel-ui">
+            <button class="playbtn" id="playBtn" aria-label="Play showreel">▶</button>
+            <div>
+              <div class="reel-title">RIMAD — MOTION &amp; 3D REEL</div>
+              <div class="reel-sub">LOGO ANIMATION · 3D PRODUCT · VFX · CHARACTER</div>
+            </div>
+          </div>
+        </div>
+        <div class="reel-bar"><i id="reelProg"></i></div>
+      </div>
+      <p class="mono reveal" style="color:var(--muted2);font-size:12.5px;margin-top:12px;letter-spacing:.06em">TIP: Every project below is a live Fiverr gig — tap any card to see packages, samples and reviews.</p>
+    </div>
+  </section>
+
+  <!-- EDIT: WORK CARDS — change a card title in its <h3>, its price after STARTING AT, and its picture by replacing the matching .webp file. -->
+  <!-- WORK -->
+  <section id="work">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="kicker">Selected work</div>
+        <h2>Work that <em>sells the click</em></h2>
+      </div>
+      <div class="work">
+        <a class="card reveal" href="https://www.fiverr.com/mdrimad/do-sensational-custom-logo-animation-video-intro-and-outro" target="_blank" rel="noopener">
+          <div class="thumb"><img src="logo-intro-outro.webp" alt="Metallic 3D logo reveal surrounded by light trails" loading="lazy" /></div>
+          <div class="body">
+            <h3>LOGO ANIMATION</h3>
+            <p>Chrome, neon, glitch, fire, cinematic — intros that make a brand look expensive in the first 3 seconds.</p>
+            <div class="row"><div class="price"><small>STARTING AT</small>$25</div><span class="go">291 REVIEWS →</span></div>
+          </div>
+        </a>
+        <a class="card reveal" href="https://www.fiverr.com/mdrimad/do-professional-3d-product-animation-video" target="_blank" rel="noopener">
+          <div class="thumb"><img src="3d-product-animation.webp" alt="Headphones exploded into components in a 3D product animation" loading="lazy" /></div>
+          <div class="body">
+            <h3>3D PRODUCT ANIMATION</h3>
+            <p>Exploded views, hero spins and launch films that show how your product is built — and why it's worth it.</p>
+            <div class="row"><div class="price"><small>STARTING AT</small>$100</div><span class="go">21 REVIEWS →</span></div>
+          </div>
+        </a>
+        <a class="card reveal" href="https://www.fiverr.com/mdrimad/vfx-screen-replacement-chroma-keying-rotoscoping-cleanup" target="_blank" rel="noopener">
+          <div class="thumb"><img src="vfx-compositing.webp" alt="Rainy neon cyberpunk city with flying vehicles — VFX compositing" loading="lazy" /></div>
+          <div class="body">
+            <h3>VFX &amp; COMPOSITING</h3>
+            <p>Impossible worlds, clean composites and cinematic grades for films, ads and music videos.</p>
+            <div class="row"><div class="price"><small>STARTING AT</small>$25</div><span class="go">33 REVIEWS →</span></div>
+          </div>
+        </a>
+        <a class="card reveal" href="https://www.fiverr.com/mdrimad/create-3d-models-for-3d-printing-from-photos-or-sketches" target="_blank" rel="noopener">
+          <div class="thumb"><img src="create-3d-figurines.webp" alt="Fantasy character bust in clay render and wireframe views" loading="lazy" /></div>
+          <div class="body">
+            <h3>CHARACTER MODELING</h3>
+            <p>Print-ready 3D characters and busts — sculpted, clean topology, ready for your 3D printer.</p>
+            <div class="row"><div class="price"><small>STARTING AT</small>$50</div><span class="go">NEW GIG →</span></div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDIT: SERVICES & PRICING — each service is one block. Change its name, price and description text only; links stay as https://www.fiverr.com/mdrimad -->
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="kicker">Services &amp; pricing</div>
+        <h2>Pick your <em>weapon</em></h2>
+        <p class="lead">All nine gigs, live on Fiverr. Prices are starting prices — every order is covered by Fiverr's secure payment and delivery system.</p>
+      </div>
+      <div class="filters reveal" role="group" aria-label="Filter services">
+        <button class="chip" data-filter="all" aria-pressed="true">All services</button>
+        <button class="chip" data-filter="logo" aria-pressed="false">Logo &amp; Motion</button>
+        <button class="chip" data-filter="3d" aria-pressed="false">3D</button>
+        <button class="chip" data-filter="vfx" aria-pressed="false">VFX &amp; Editing</button>
+      </div>
+      <div class="svc-list reveal" id="svcList">
+        <a class="svc" data-cat="logo" href="https://www.fiverr.com/mdrimad/do-sensational-custom-logo-animation-video-intro-and-outro" target="_blank" rel="noopener">
+          <span class="idx">/01</span>
+          <div><h3>Logo Animation</h3><p>Flagship gig — cinematic, 3D, neon, glitch &amp; minimal logo reveals for YouTube, brands and streamers.</p></div>
+          <div class="stars">★★★★★ 4.9<span>291 REVIEWS</span></div>
+          <div class="from"><small>FROM</small>$25</div>
+        </a>
+        <a class="svc" data-cat="3d" href="https://www.fiverr.com/mdrimad/do-professional-3d-product-animation-video" target="_blank" rel="noopener">
+          <span class="idx">/02</span>
+          <div><h3>3D Product Animation</h3><p>Premium product films — exploded views, hero shots and launch visuals for ads and stores.</p></div>
+          <div class="stars">★★★★★ 4.9<span>21 REVIEWS</span></div>
+          <div class="from"><small>FROM</small>$100</div>
+        </a>
+        <a class="svc" data-cat="vfx" href="https://www.fiverr.com/mdrimad/vfx-screen-replacement-chroma-keying-rotoscoping-cleanup" target="_blank" rel="noopener">
+          <span class="idx">/03</span>
+          <div><h3>Rotoscoping &amp; Chroma Keying</h3><p>Frame-accurate roto, clean green-screen keys and object removal for film and video.</p></div>
+          <div class="stars">★★★★★ 4.9<span>40 REVIEWS</span></div>
+          <div class="from"><small>FROM</small>$80</div>
+        </a>
+        <a class="svc" data-cat="vfx" href="https://www.fiverr.com/mdrimad/vfx-screen-replacement-chroma-keying-rotoscoping-cleanup" target="_blank" rel="noopener">
+          <span class="idx">/04</span>
+          <div><h3>VFX Compositing &amp; Video Editing</h3><p>Compositing, effects shots and polished edits that hold attention to the last frame.</p></div>
+          <div class="stars">★★★★★ 4.9<span>33 REVIEWS</span></div>
+          <div class="from"><small>FROM</small>$25</div>
+        </a>
+        <a class="svc" data-cat="logo" href="https://www.fiverr.com/mdrimad/do-amazing-gif-animation-instagram-gifs-within-24-hours" target="_blank" rel="noopener">
+          <span class="idx">/05</span>
+          <div><h3>Animated GIFs</h3><p>Looping GIFs for social, ads, Discord and product pages — small files, big energy.</p></div>
+          <div class="stars">★★★★★ 4.9<span>75 REVIEWS</span></div>
+          <div class="from"><small>FROM</small>$30</div>
+        </a>
+        <a class="svc" data-cat="logo" href="https://www.fiverr.com/mdrimad" target="_blank" rel="noopener">
+          <span class="idx">/06</span>
+          <div><h3>Logo Design</h3><p>Clean, memorable marks designed to animate beautifully later.</p></div>
+          <div class="stars">★★★★★ 4.9<span>16 REVIEWS</span></div>
+          <div class="from"><small>FROM</small>$25</div>
+        </a>
+        <a class="svc" data-cat="logo" href="https://www.fiverr.com/mdrimad/do-custom-logo-animation-video-intro-and-outro-within-24h" target="_blank" rel="noopener">
+          <span class="idx">/07</span>
+          <div><h3>Intro &amp; Outro Videos</h3><p>Channel intros and endings that give every video a pro opening beat.</p></div>
+          <div class="stars">★★★★★ 4.9<span>4 REVIEWS</span></div>
+          <div class="from"><small>FROM</small>$35</div>
+        </a>
+        <a class="svc" data-cat="3d" href="https://www.fiverr.com/mdrimad/create-3d-models-for-3d-printing-from-photos-or-sketches" target="_blank" rel="noopener">
+          <span class="idx">/08</span>
+          <div><h3>Character Modeling — 3D Printing</h3><p>Custom characters sculpted and prepared as print-ready models.</p></div>
+          <div class="stars">NEW<span>JUST LAUNCHED</span></div>
+          <div class="from"><small>FROM</small>$50</div>
+        </a>
+        <a class="svc" data-cat="vfx" href="https://www.fiverr.com/mdrimad/translate-and-add-english-spanish-subtitles-to-your-video" target="_blank" rel="noopener">
+          <span class="idx">/09</span>
+          <div><h3>Subtitles — English ⇄ Spanish</h3><p>Translated, timed subtitles (SRT / VTT) or stylish burned-in captions for creators and courses.</p></div>
+          <div class="stars">NEW<span>JUST LAUNCHED</span></div>
+          <div class="from"><small>FROM</small>$5</div>
+        </a>
+      </div>
+      <p class="mono reveal" style="color:var(--muted2);font-size:12.5px;margin-top:12px">HOURLY RATE $30/HR · AVG. RESPONSE ~1 HOUR · CUSTOM PROJECT? MESSAGE ME ON FIVERR FOR A QUOTE.</p>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section id="reviews">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="kicker">Proof</div>
+        <h2>484 clients. <em>4.9 stars.</em></h2>
+      </div>
+      <div class="proof">
+        <div class="scorebox reveal">
+          <div class="big">4.9<span>/5</span></div>
+          <div class="stars-row" aria-label="Rated 4.9 out of 5 stars">★★★★★</div>
+          <p>Average across <strong style="color:#fff">484 verified Fiverr reviews</strong> — built order by order since 2018, with logo animation as the most-reviewed service.</p>
+          <div class="badge-row">
+            <span class="badge">LEVEL 2 SELLER</span><span class="badge">SINCE JUN 2018</span><span class="badge">~1 HR RESPONSE</span>
+          </div>
+          <a class="btn btn-mag" style="margin-top:24px" href="https://www.fiverr.com/mdrimad" target="_blank" rel="noopener">Read reviews on Fiverr ↗</a>
+        </div>
+        <div class="bars reveal">
+          <h3>REVIEWS BY SERVICE</h3>
+          <div class="bar-row"><div class="top">Logo Animation <span>291 reviews</span></div><div class="bar"><i style="width:100%"></i></div></div>
+          <div class="bar-row"><div class="top">Animated GIFs <span>75 reviews</span></div><div class="bar"><i style="width:26%"></i></div></div>
+          <div class="bar-row"><div class="top">Rotoscoping &amp; Chroma Keying <span>40 reviews</span></div><div class="bar"><i style="width:15%"></i></div></div>
+          <div class="bar-row"><div class="top">VFX Compositing &amp; Editing <span>33 reviews</span></div><div class="bar"><i style="width:12%"></i></div></div>
+          <div class="bar-row"><div class="top">3D Product Animation <span>21 reviews</span></div><div class="bar"><i style="width:9%"></i></div></div>
+          <div class="bar-row" style="margin-bottom:0"><div class="top">Logo Design <span>16 reviews</span></div><div class="bar"><i style="width:7%"></i></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="kicker">How it works</div>
+        <h2>Brief to <em>broadcast</em> in 4 steps</h2>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><div class="n">01</div><h3>Send the brief</h3><p>Your logo, product or footage + the vibe you want. Not sure? I'll suggest styles that fit your brand.</p></div>
+        <div class="step reveal"><div class="n">02</div><h3>Preview first</h3><p>You see the direction early, so there are no surprises at delivery — just tweaks.</p></div>
+        <div class="step reveal"><div class="n">03</div><h3>Revisions</h3><p>We polish timing, colours and sound until it feels unmistakably yours.</p></div>
+        <div class="step reveal"><div class="n">04</div><h3>Final files</h3><p>Crisp exports in the formats you need — ready for YouTube, ads, social or broadcast.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT + FAQ -->
+  <section id="about">
+    <div class="wrap split">
+      <div class="about reveal">
+        <div class="kicker">About</div>
+        <h2>3D generalist.<br /><em>Motion obsessive.</em></h2>
+        <p>I'm <strong>Rimad Ahmed</strong>, a 3D generalist &amp; motion designer from Bangladesh. Since <strong>2018</strong> I've helped creators, startups and brands worldwide turn static logos and products into moving images people actually remember.</p>
+        <p>My sweet spot is where <strong>3D craft meets motion design</strong> — a logo reveal with real weight and light, a product film that feels like a launch event, a VFX shot that sells the story.</p>
+        <div class="facts">
+          <div class="fact"><span>Seller level</span> Level 2 — Fiverr</div>
+          <div class="fact"><span>Freelance</span> Fiverr &amp; Upwork · 2018 — Present</div>
+          <div class="fact"><span>Company role</span> Engineers IT Ltd · Dec 2020 — Jan 2022</div>
+          <div class="fact"><span>Rate</span> $30 / hour · Gigs from $5</div>
+          <div class="fact"><span>Response time</span> ~1 hour average</div>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="kicker">FAQ</div>
+        <h2 style="font-size:clamp(24px,3.6vw,34px)">Before you <em>order</em></h2>
+        <details>
+          <summary>What do you need from me to start?</summary>
+          <div class="a">Your logo file (vector or high-res PNG is best), product photos or footage, and any reference style you like. No logo yet? The Logo Design gig has you covered.</div>
+        </details>
+        <details>
+          <summary>How fast is delivery?</summary>
+          <div class="a">It depends on the gig and package you pick on Fiverr — each gig page shows its exact delivery time before you order, and rush options are available on many gigs.</div>
+        </details>
+        <details>
+          <summary>Can you match my brand style?</summary>
+          <div class="a">Yes — send your brand colours, fonts or an example video and I'll build the animation around them, from minimal and corporate to full neon cyberpunk.</div>
+        </details>
+        <details>
+          <summary>How do payment and safety work?</summary>
+          <div class="a">Everything runs through Fiverr: you pay Fiverr, I deliver through the order page, and the payment is only released when you approve the delivery.</div>
+        </details>
+        <details>
+          <summary>Do you take custom or bigger projects?</summary>
+          <div class="a">Yes — full intro packages, product launch films and multi-shot VFX. Message me on Fiverr with the details and I'll send a custom offer.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDIT: CONTACT — change a number, email or link below. The WhatsApp number in the link is 8801319412236 (Bangladesh +880, without the leading 0). -->
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="kicker">Contact me</div>
+        <h2>Let's <em>talk</em></h2>
+        <p class="lead">Fastest way to reach me is WhatsApp. For a full brief, send an email — or message me on Facebook.</p>
+      </div>
+      <div class="contact-grid">
+        <a class="contact-card reveal" href="https://wa.me/8801319412236" target="_blank" rel="noopener">
+          <div class="contact-icon wa" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.8 9.2c.2 2.1 1.9 3.9 4 4.1l.7-1.1-1.3-.7-.6.5c-.7-.3-1.3-.9-1.6-1.6l.5-.6-.7-1.3-1 1z" fill="currentColor" stroke="none"/></svg></div>
+          <h3>WhatsApp</h3>
+          <p>Chat with me — replies in about an hour.</p>
+          <span class="contact-value">01319412236</span>
+          <span class="contact-go">CHAT ON WHATSAPP →</span>
+        </a>
+        <a class="contact-card reveal" href="mailto:rimadahmed99@gmail.com">
+          <div class="contact-icon mail" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></div>
+          <h3>Email</h3>
+          <p>Send your brief, logo or video link.</p>
+          <span class="contact-value">rimadahmed99@gmail.com</span>
+          <span class="contact-go">SEND AN EMAIL →</span>
+        </a>
+        <a class="contact-card reveal" href="https://www.facebook.com/de.de.dynamics" target="_blank" rel="noopener">
+          <div class="contact-icon fb" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8V11H8v3h2.5v7h3z"/></svg></div>
+          <h3>Facebook</h3>
+          <p>Message me or follow my work.</p>
+          <span class="contact-value">facebook.com/de.de.dynamics</span>
+          <span class="contact-go">MESSAGE ON FACEBOOK →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="wrap">
+    <div class="cta reveal">
+      <img class="bg" src="vfx-city.webp" alt="" aria-hidden="true" loading="lazy" />
+      <div class="cta-in">
+        <div class="kicker" style="color:var(--cyan)">// Your move</div>
+        <h2>Let's make it <span style="color:var(--mag);text-shadow:0 0 18px rgba(255,42,133,.8)">move</span></h2>
+        <p>Tell me about your project, brief or storyboard — I'll reply within about an hour with ideas and a clear price.</p>
+        <a class="btn btn-neon" href="https://www.fiverr.com/mdrimad" target="_blank" rel="noopener" style="font-size:17px;padding:16px 28px">Hire Rimad on Fiverr ↗</a>
+        <p class="mono" style="margin:18px 0 0;font-size:12px;color:var(--muted)">FIVERR.COM/MDRIMAD · 4.9 ★ · 484 REVIEWS · FROM $25</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="wrap foot">
+      <span>RIMAD AHMED — MOTION GRAPHICS · 3D ANIMATION · VFX</span>
+      <span><a href="https://www.fiverr.com/mdrimad" target="_blank" rel="noopener">FIVERR ↗</a> &nbsp;·&nbsp; BANGLADESH → WORLDWIDE</span>
+    </div>
+  </footer>
+</main>
+
+<script>
+(function(){
+  // --- Matrix code rain — infinite, top to bottom, site colours ---
+  // Binary 0/1 like your example image, but cyan (site theme) with a few
+  // lime and magenta drops. Subtle and slow enough to read over.
+  // Skipped entirely for reduced-motion users; rAF pauses when the tab is hidden.
+  (function matrixRain(){
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var cv = document.getElementById('matrixRain');
+    if (!cv || !cv.getContext) return;
+    var ctx = cv.getContext('2d'), fontSize = 15, colW = 18, cols = 0, drops = [], speeds = [], frame = 0;
+    function resize(){
+      cv.width = window.innerWidth; cv.height = window.innerHeight;
+      cols = Math.ceil(cv.width / colW);
+      drops = []; speeds = [];
+      for (var i = 0; i < cols; i++){ drops[i] = Math.floor(Math.random() * -60); speeds[i] = 0.6 + Math.random() * 0.9; }
+      ctx.fillStyle = '#05050d'; ctx.fillRect(0, 0, cv.width, cv.height);
+    }
+    resize();
+    window.addEventListener('resize', resize);
+    function draw(){
+      // Fade the previous frame — this is what makes the trails.
+      ctx.fillStyle = 'rgba(5,5,13,0.09)'; ctx.fillRect(0, 0, cv.width, cv.height);
+      ctx.font = fontSize + 'px "Share Tech Mono", monospace';
+      for (var i = 0; i < cols; i++){
+        var ch = Math.random() > 0.5 ? '1' : '0';
+        var x = i * colW, y = drops[i] * fontSize;
+        // Head of the drop is bright white-cyan; the trail is cyan.
+        // A few drops are lime or magenta, to match the site palette.
+        var r = Math.random();
+        if (r < 0.05) ctx.fillStyle = 'rgba(255,42,133,.85)';
+        else if (r < 0.10) ctx.fillStyle = 'rgba(182,255,0,.85)';
+        else if (r < 0.18) ctx.fillStyle = 'rgba(220,255,255,.95)';
+        else ctx.fillStyle = 'rgba(0,240,255,.75)';
+        ctx.fillText(ch, x, y);
+        drops[i] += speeds[i] * 0.35;
+        if (y > cv.height && Math.random() > 0.975) drops[i] = Math.floor(Math.random() * -30);
+      }
+      frame++;
+      // ~33fps is plenty for rain and saves battery — it still looks smooth.
+      setTimeout(function(){ requestAnimationFrame(draw); }, 30);
+    }
+    requestAnimationFrame(draw);
+  })();
+
+  // duplicate ticker content for seamless loop
+  var t=document.getElementById('ticker'); t.innerHTML += t.innerHTML;
+
+  // --- Reel slideshow ---
+  var box=document.getElementById('reelBox'),
+      slides=box.querySelectorAll('.slide'),
+      btn=document.getElementById('playBtn'),
+      prog=document.getElementById('reelProg'),
+      label=document.getElementById('reelLabel'),
+      names=['01 / LOGO REVEAL','02 / 3D PRODUCT','03 / VFX WORLD','04 / CHARACTER 3D'],
+      idx=0, playing=false, timer=null, startedAt=0, DUR=4200, raf=null;
+
+  function show(i){
+    slides[idx].classList.remove('on'); idx=i; slides[idx].classList.add('on'); label.textContent=names[idx];
+  }
+  function tick(ts){
+    if(!playing) return;
+    var p=(ts-startedAt)/DUR;
+    if(p>=1){ show((idx+1)%slides.length); startedAt=ts; p=0; }
+    prog.style.width=((idx+p)/slides.length*100)+'%';
+    raf=requestAnimationFrame(tick);
+  }
+  // --- Showreel MP4 (easy swap): if showreel.mp4 loads, the play button
+  // plays that video instead of the picture slideshow. No code edit needed.
+  var vid=document.getElementById('reelVideo');
+  function useVideo(){
+    box.classList.add('has-video'); label.textContent='SHOWREEL VIDEO'; prog.style.width='0%';
+  }
+  if (vid){
+    vid.addEventListener('loadeddata', useVideo);
+    vid.addEventListener('error', function(){ box.classList.remove('has-video'); });
+    vid.addEventListener('timeupdate', function(){ if(vid.duration){ prog.style.width=(vid.currentTime/vid.duration*100)+'%'; } });
+    if (vid.readyState >= 2) useVideo();
+    vid.load();
+  }
+  function play(){
+    if (vid && box.classList.contains('has-video')){
+      playing=true; box.classList.add('playing'); btn.textContent='❚❚'; btn.setAttribute('aria-label','Pause showreel');
+      vid.play(); return;
+    }
+    playing=true; box.classList.add('playing'); btn.textContent='❚❚'; btn.setAttribute('aria-label','Pause showreel');
+    startedAt=performance.now(); raf=requestAnimationFrame(tick);
+  }
+  function pause(){
+    if (vid && box.classList.contains('has-video')){
+      playing=false; box.classList.remove('playing'); btn.textContent='▶'; btn.setAttribute('aria-label','Play showreel');
+      vid.pause(); return;
+    }
+    playing=false; box.classList.remove('playing'); btn.textContent='▶'; btn.setAttribute('aria-label','Play showreel');
+    if(raf) cancelAnimationFrame(raf);
+  }
+  btn.addEventListener('click',function(){ playing?pause():play(); });
+  box.querySelector('.reel-stage').addEventListener('click',function(e){ if(e.target!==btn){ playing?pause():play(); } });
+
+  // --- Service filter ---
+  var chips=document.querySelectorAll('.chip'), svcs=document.querySelectorAll('.svc');
+  chips.forEach(function(ch){
+    ch.addEventListener('click',function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      ch.setAttribute('aria-pressed','true');
+      var f=ch.getAttribute('data-filter');
+      svcs.forEach(function(s){ s.classList.toggle('hidden', f!=='all' && s.getAttribute('data-cat')!==f); });
+    });
+  });
+
+
+  // --- Sci-fi cursor + glow + click spark ---
+  // Only on devices with a real mouse; touch users keep their normal cursor.
+  if (window.matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    var glow = document.getElementById('cursorGlow'),
+        cur = document.getElementById('sciCursor'),
+        gx = -999, gy = -999, cx = -999, cy = -999, tx = gx, ty = gy;
+    document.addEventListener('mousemove', function(e){
+      tx = e.clientX; ty = e.clientY;
+      glow.classList.add('on'); cur.classList.add('on');
+    });
+    document.addEventListener('mouseleave', function(){ glow.classList.remove('on'); cur.classList.remove('on'); });
+    document.addEventListener('mouseenter', function(){ glow.classList.add('on'); cur.classList.add('on'); });
+    (function follow(){
+      // Glow lags behind softly; the arrow itself follows fast, tip at the mouse point.
+      gx += (tx - gx) * 0.16; gy += (ty - gy) * 0.16;
+      cx += (tx - cx) * 0.45; cy += (ty - cy) * 0.45;
+      glow.style.transform = 'translate(' + gx + 'px,' + gy + 'px)';
+      cur.style.transform = 'translate(' + (cx - 18) + 'px,' + (cy - 2) + 'px)';
+      requestAnimationFrame(follow);
+    })();
+    // Flare up over anything clickable (arrow turns magenta + ring appears)
+    document.addEventListener('mouseover', function(e){
+      var hot = e.target.closest('a, button, summary, .chip, .card, .svc, .contact-card, input, textarea, select, label');
+      cur.classList.toggle('hot', !!hot);
+      glow.classList.toggle('hot', !!hot);
+    });
+    document.addEventListener('mousedown', function(){ cur.classList.add('down'); });
+    document.addEventListener('mouseup', function(){ cur.classList.remove('down'); });
+    // Tiny neon ring where you click a button / card / chip
+    document.addEventListener('click', function(e){
+      var t = e.target.closest('a, button, summary, .chip, .card, .svc, .contact-card');
+      if (!t) return;
+      var sp = document.createElement('span');
+      sp.className = 'click-spark';
+      sp.style.left = e.clientX + 'px'; sp.style.top = e.clientY + 'px';
+      document.body.appendChild(sp);
+      setTimeout(function(){ sp.remove(); }, 600);
+    });
+  }
+
+  // --- Glowing circuit ripple on ANY click (background, text, empty space) ---
+  // A round, feathered circuit matrix appears at the click point, expands
+  // and fades out. Works on touch taps too, not only on buttons.
+  var CIRCUIT_SVG = '<svg viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">'
+    + '<rect width="160" height="160" fill="#05050d" fill-opacity=".55"/>'
+    + '<g stroke="#5b8cff" stroke-width="1.1" opacity=".85"><path d="M15 55 L55 15"/><path d="M35 145 L145 35"/><path d="M5 95 L95 5"/><path d="M65 155 L155 65"/><path d="M105 155 L155 105"/><path d="M5 125 L55 75"/></g>'
+    + '<g stroke="#ff5c9e" stroke-width="1" opacity=".8"><path d="M25 125 L125 25"/><path d="M85 155 L155 85"/><path d="M5 55 L55 5"/><path d="M115 155 L155 115"/></g>'
+    + '<g stroke="#00f0ff" stroke-width="1.2" stroke-linecap="round"><path d="M80 80 L80 18 L95 18"/><path d="M80 80 L142 80 L142 65"/><path d="M80 80 L80 142 L65 142"/><path d="M80 80 L18 80 L18 95"/><path d="M80 80 L120 120 L145 120"/><path d="M80 80 L40 40 L15 40"/><path d="M80 80 L120 40"/><path d="M80 80 L40 120"/></g>'
+    + '<g stroke="#7df7ff" stroke-width="1" opacity=".7"><path d="M80 80 L100 100 L130 100"/><path d="M80 80 L60 100 L30 100"/></g>'
+    + '<g fill="none" stroke="#00f0ff" stroke-width="1.2"><circle cx="95" cy="18" r="3"/><circle cx="65" cy="142" r="2.5"/><circle cx="145" cy="120" r="2.5"/><circle cx="120" cy="40" r="2.5"/><circle cx="40" cy="120" r="3"/></g>'
+    + '<g fill="none" stroke="#ff5c9e" stroke-width="1.2"><circle cx="142" cy="65" r="3"/><circle cx="18" cy="95" r="3"/><circle cx="15" cy="40" r="2.5"/></g>'
+    + '<g fill="none" stroke="#6ea8ff" stroke-width="1"><rect x="52" y="12" width="6" height="6"/><rect x="142" y="32" width="6" height="6"/><rect x="12" y="92" width="5" height="5"/><rect x="118" y="138" width="6" height="6"/></g>'
+    + '<g fill="#00f0ff" opacity=".8"><circle cx="55" cy="15" r="1.5"/><circle cx="145" cy="35" r="1.5"/><circle cx="95" cy="5" r="1.2"/><circle cx="155" cy="65" r="1.5"/><circle cx="25" cy="125" r="1.2"/></g>'
+    + '<circle cx="80" cy="80" r="10" fill="#05050d" stroke="rgba(0,240,255,.45)" stroke-width="1"/>'
+    + '<circle cx="80" cy="80" r="3" fill="#00f0ff"/>'
+    + '</svg>';
+  // --- Optional MP4 ripple: if ripple.mp4 is in the same folder, use it;
+  // otherwise keep the small SVG ripple. No code change needed to switch.
+  var RIPPLE_VIDEO_OK = false;
+  var rippleProbe = document.createElement('video');
+  rippleProbe.src = 'ripple.mp4'; rippleProbe.muted = true; rippleProbe.preload = 'auto';
+  rippleProbe.addEventListener('canplay', function(){ RIPPLE_VIDEO_OK = true; });
+  rippleProbe.addEventListener('error', function(){ RIPPLE_VIDEO_OK = false; });
+  document.addEventListener('click', function(e){
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var r = document.createElement('div');
+    r.className = 'circuit-ripple';
+    r.style.left = e.clientX + 'px';
+    r.style.top = e.clientY + 'px';
+    document.body.appendChild(r);
+    if (RIPPLE_VIDEO_OK) {
+      r.classList.add('is-video');
+      r.innerHTML = '<video src="ripple.mp4" autoplay muted playsinline></video>';
+      var v = r.querySelector('video');
+      v.onended = function(){ r.remove(); };
+      setTimeout(function(){ r.remove(); }, 3000);
+    } else {
+      r.innerHTML = CIRCUIT_SVG + '<span class="ring"></span>';
+      setTimeout(function(){ r.remove(); }, 900);
+    }
+  });
+
+})();
+</script>
+</body>
+</html>
